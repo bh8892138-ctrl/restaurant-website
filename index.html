@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم الوجبات الشهية</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fcf8f2;
+            color: #333;
+            direction: rtl;
+        }
+
+        /* 1. شريط التنقل - Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #ffffff;
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e67e22;
+        }
+
+        /* 2. قسم الهيدر الرئيسي - Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #ffe6d5 0%, #fcf8f2 100%);
+            min-height: 70vh;
+        }
+
+        .hero-text {
+            flex: 1;
+            padding-left: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            background-color: #e67e22;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: #d35400;
+        }
+
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* تعديل 3: الحواف المودرن للصورة المستطيلة */
+        .hero-img img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 3. قسم المنيو - Menu Section */
+        .menu-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .menu-section h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        .menu-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            width: 280px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: 0.3s; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1); 
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .menu-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .menu-price {
+            color: #e67e22;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .card-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease; /* تم تعديلها لـ all عشان تشمل الـ scale */
+            width: 100%;
+        }
+
+        /* تعديل 4: إضافة الـ scale اللطيف لزر الكارت */
+        .card-btn:hover {
+            background-color: #27ae60;
+            transform: scale(1.05);
+        }
+
+        /* قسم آراء العملاء - Reviews Section */
+        .reviews {
+            padding: 60px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .reviews h2 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 40px;
+        }
+
+        .reviews-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background-color: #fcf8f2;
+            padding: 25px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .stars {
+            color: #f1c40f;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .review-card p {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* قسم تواصل معنا - Contact Section */
+        .contact {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 15px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .contact input, .contact textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .contact input:focus, .contact textarea:focus {
+            border-color: #e67e22;
+        }
+
+        .contact textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: #e67e22;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #d35400;
+        }
+
+        /* الـ Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        /* الـ Media Queries */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .hero-text {
+                padding-left: 0;
+                margin-top: 30px;
+            }
+
+            .hero-text h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🍕 لقمة هنية</div>
+        <ul class="nav-links">
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#menu">المنيو</a></li>
+            <li><a href="#reviews">آراء العملاء</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-text">
+            <h1>أشهى الوجبات السريعة في مكان واحد!</h1>
+            <p>نقدم لك تجربة تذوق فريدة من نوعها مع أفضل الطهاة وأجود المكونات الطازجة يومياً. اطلب الآن واستمتع بالخصم.</p>
+            <button class="hero-btn" onclick="showAlert()">اطلب الآن</button>
+        </div>
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500" alt="Delicious Burger">
+        </div>
+    </header>
+
+    <section class="menu-section" id="menu">
+        <h2>أشهر أطباقنا ✨</h2>
+        <div class="menu-container">
+            
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=500" alt="Pizza">
+                <div class="menu-info">
+                    <h3>بيتزا إيطالية</h3>
+                    <p class="menu-price">120 ج.م</p>
+                    <button class="card-btn" onclick="showAlert()">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=500" alt="Burger">
+                <div class="menu-info">
+                    <h3>برجر دبل تشيز</h3>
+                    <p class="menu-price">150 ج.م</p>
+                    <button class="card-btn" onclick="showAlert()">اطلب الآن</button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=500" alt="Pasta">
+                <div class="menu-info">
+                    <h3>باستا بالفراخ</h3>
+                    <p class="menu-price">95 ج.م</p>
+                    <button class="card-btn" onclick="showAlert()">اطلب الآن</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="reviews" id="reviews">
+        <h2>ماذا يقول عملاؤنا؟ ⭐</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>الأكل ممتاز جداً بيوصل سخن وطازة كأني باكل في المطعم بالظبط.</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>التوصيل سريع والتعامل راقي جداً، والبيتزا حكاية تانية خالص!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>تواصل معنا ✉️</h2>
+        <form onsubmit="event.preventDefault(); alert('تم إرسال رسالتك بنجاح! شكراً لتواصلك معنا.');">
+            <input type="text" placeholder="الاسم بالكامل" required>
+            <input type="email" placeholder="البريد الإلكتروني" required>
+            <textarea placeholder="اكتب رسالتك أو اقتراحك هنا..." required></textarea>
+            <button type="submit" class="submit-btn">إرسال الرسالة</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 جميع الحقوق محفوظة لـ لقمة هنية</p>
+    </footer>
+
+    <script>
+        // تعديل 2: رسالة الطلب الأكثر احترافية وشيوعاً
+        function showAlert() {
+            alert("تم استلام طلبك بنجاح! نتمنى لك وجبة شهية ❤️");
+        }
+    </script>
+
+</body>
+</html>
